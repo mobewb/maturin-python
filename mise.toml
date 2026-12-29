@@ -1,0 +1,43 @@
+[tools]
+python = "3.14"
+uv = "latest"
+
+[tasks.install]
+description = "Installe le projet et les dépendances de développement"
+run = "uv sync"
+
+[tasks.generate]
+description = "Génère data/access.log (50 000 lignes, toujours les mêmes)"
+run = "uv run loglens generate data/access.log --lines 50000 --seed 42"
+
+[tasks.analyze]
+description = "Analyse data/access.log"
+run = "uv run loglens analyze data/access.log"
+
+[tasks.test]
+description = "Lance les tests sur les backends Python et Rust"
+run = "uv run pytest"
+
+[tasks.bench]
+description = "Mesure chaque exercice et enregistre .benchmarks/latest.json"
+run = [
+    "mkdir -p .benchmarks",
+    "uv run pytest benchmarks --benchmark-json=.benchmarks/latest.json",
+]
+
+[tasks.compare]
+description = "Mesure puis compare Python et Rust aux objectifs"
+depends = ["bench"]
+run = "uv run python benchmarks/compare.py"
+
+[tasks.flame]
+description = "Profile l'analyse et écrit profiles/analyze.speedscope.json"
+run = [
+    "mkdir -p profiles",
+    "uv run pyinstrument -r speedscope -o profiles/analyze.speedscope.json -m loglens.cli analyze data/access.log",
+    "echo 'Ouvre profiles/analyze.speedscope.json sur https://www.speedscope.app'",
+]
+
+[tasks.lint]
+description = "Vérifie le style et le formatage"
+run = ["uv run ruff check .", "uv run ruff format --check ."]

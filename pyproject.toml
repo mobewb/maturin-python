@@ -1,0 +1,32 @@
+[project]
+name = "loglens"
+version = "0.1.0"
+description = "Analyseur de logs en Python pur, à accélérer pas à pas avec maturin et PyO3"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+loglens = "loglens.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pyinstrument>=5.0",
+    "pytest>=8.3",
+    "pytest-benchmark>=5.1",
+    "ruff>=0.9",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
