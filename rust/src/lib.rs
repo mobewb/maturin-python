@@ -1,6 +1,7 @@
 use pyo3::prelude::*;
 
 mod aggregate;
+mod entry;
 mod parser;
 mod similarity;
 mod stats;
@@ -12,6 +13,8 @@ mod _native {
 
     #[pymodule_export]
     use aggregate::aggregate_by;
+    #[pymodule_export]
+    use entry::{LogEntry, parse_lines};
     #[pymodule_export]
     use parser::parse_line;
     #[pymodule_export]
