@@ -1,5 +1,6 @@
 use pyo3::prelude::*;
 
+mod aggregate;
 mod parser;
 mod similarity;
 mod stats;
@@ -9,6 +10,8 @@ mod stats;
 mod _native {
     use super::*;
 
+    #[pymodule_export]
+    use aggregate::aggregate_by;
     #[pymodule_export]
     use parser::parse_line;
     #[pymodule_export]
