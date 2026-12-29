@@ -1,5 +1,6 @@
 use pyo3::prelude::*;
 
+mod parser;
 mod similarity;
 mod stats;
 
@@ -8,6 +9,8 @@ mod stats;
 mod _native {
     use super::*;
 
+    #[pymodule_export]
+    use parser::parse_line;
     #[pymodule_export]
     use similarity::levenshtein;
     #[pymodule_export]
