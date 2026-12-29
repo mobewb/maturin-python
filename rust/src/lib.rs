@@ -3,6 +3,7 @@ use pyo3::prelude::*;
 mod aggregate;
 mod entry;
 mod parser;
+mod reader;
 mod similarity;
 mod stats;
 
@@ -17,6 +18,8 @@ mod _native {
     use entry::{LogEntry, parse_lines};
     #[pymodule_export]
     use parser::parse_line;
+    #[pymodule_export]
+    use reader::LogReader;
     #[pymodule_export]
     use similarity::levenshtein;
     #[pymodule_export]
