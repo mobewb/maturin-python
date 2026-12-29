@@ -1,5 +1,6 @@
 use pyo3::prelude::*;
 
+mod similarity;
 mod stats;
 
 /// Partie Rust de loglens, importée en Python sous le nom `loglens._native`.
@@ -7,6 +8,8 @@ mod stats;
 mod _native {
     use super::*;
 
+    #[pymodule_export]
+    use similarity::levenshtein;
     #[pymodule_export]
     use stats::percentiles;
 
