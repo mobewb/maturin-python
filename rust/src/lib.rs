@@ -24,7 +24,7 @@ mod _native {
     #[pymodule_export]
     use reader::LogReader;
     #[pymodule_export]
-    use similarity::levenshtein;
+    use similarity::{levenshtein, similarity_matrix};
     #[pymodule_export]
     use stats::percentiles;
 

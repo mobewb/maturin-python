@@ -1,4 +1,5 @@
 use pyo3::prelude::*;
+use rayon::prelude::*;
 
 /// Distance entre deux suites de caractères, avec une seule ligne de la matrice en mémoire.
 pub fn distance(a: &[char], b: &[char]) -> usize {
@@ -33,4 +34,27 @@ pub fn levenshtein(a: &str, b: &str) -> usize {
     let a: Vec<char> = a.chars().collect();
     let b: Vec<char> = b.chars().collect();
     distance(&a, &b)
+}
+
+#[pyfunction]
+pub fn similarity_matrix(py: Python<'_>, messages: Vec<String>) -> Vec<Vec<f64>> {
+    py.detach(|| {
+        let messages = decode(&messages);
+        // Moitié supérieure en parallèle, puis recopie par symétrie.
+        let upper: Vec<Vec<f64>> = messages
+            .par_iter()
+            .enumerate()
+            .map(|(i, a)| messages[i + 1..].iter().map(|b| similarity(a, b)).collect())
+            .collect();
+
+        let mut matrix = vec![vec![1.0; messages.len()]; messages.len()];
+        for (i, row) in upper.into_iter().enumerate() {
+            for (offset, value) in row.into_iter().enumerate() {
+                let j = i + 1 + offset;
+                matrix[i][j] = value;
+                matrix[j][i] = value;
+            }
+        }
+        matrix
+    })
 }
