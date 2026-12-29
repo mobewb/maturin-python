@@ -15,6 +15,19 @@ pub fn distance(a: &[char], b: &[char]) -> usize {
     row[b.len()]
 }
 
+pub fn similarity(a: &[char], b: &[char]) -> f64 {
+    let longest = a.len().max(b.len());
+    if longest == 0 {
+        return 1.0;
+    }
+    1.0 - distance(a, b) as f64 / longest as f64
+}
+
+/// Décode chaque message une seule fois, au lieu de le refaire à chaque comparaison.
+pub fn decode(messages: &[String]) -> Vec<Vec<char>> {
+    messages.iter().map(|m| m.chars().collect()).collect()
+}
+
 #[pyfunction]
 pub fn levenshtein(a: &str, b: &str) -> usize {
     let a: Vec<char> = a.chars().collect();
