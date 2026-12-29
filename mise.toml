@@ -1,6 +1,7 @@
 [tools]
 python = "3.14"
 uv = "latest"
+rust = { version = "1.96.0", components = "rustfmt,clippy" }
 
 [tasks.install]
 description = "Installe le projet et les dépendances de développement"
@@ -41,3 +42,10 @@ run = [
 [tasks.lint]
 description = "Vérifie le style et le formatage"
 run = ["uv run ruff check .", "uv run ruff format --check ."]
+
+[tasks.lint-rust]
+description = "Vérifie le formatage et les erreurs courantes du code Rust"
+run = [
+    "cargo fmt --manifest-path rust/Cargo.toml --check",
+    "cargo clippy --manifest-path rust/Cargo.toml -- -D warnings",
+]

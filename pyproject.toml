@@ -10,11 +10,26 @@ dependencies = []
 loglens = "loglens.cli:main"
 
 [build-system]
-requires = ["uv_build>=0.11,<0.12"]
-build-backend = "uv_build"
+requires = ["maturin>=1.17,<2"]
+build-backend = "maturin"
+
+[tool.maturin]
+manifest-path = "rust/Cargo.toml"
+module-name = "loglens._native"
+python-source = "src"
+
+# Recompile automatiquement au prochain `uv run` quand le code Rust change.
+[tool.uv]
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "rust/Cargo.toml" },
+    { file = "rust/Cargo.lock" },
+    { file = "rust/src/**/*.rs" },
+]
 
 [dependency-groups]
 dev = [
+    "maturin>=1.17,<2",
     "pyinstrument>=5.0",
     "pytest>=8.3",
     "pytest-benchmark>=5.1",
