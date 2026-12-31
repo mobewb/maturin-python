@@ -51,3 +51,5 @@ Dès qu'une fonction existe dans `loglens._native`, elle remplace la version Pyt
 
 - `dev` : le projet Python et les consignes, sans aucune ligne de Rust.
 - `solutions` : une solution possible, avec un commit par exercice.
+
+Les gains obtenus et les diffs sont dans [RAPPORT.md](RAPPORT.md).
